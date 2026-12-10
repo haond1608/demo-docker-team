@@ -1,6 +1,6 @@
 import os
 import socket
-
+import humanize
 import click
 from flask import Flask, redirect, render_template_string, request, url_for
 from flask_migrate import Migrate
@@ -60,7 +60,9 @@ PAGE = """
 </body>
 </html>
 """
-
+@app.route("/info")
+def info():
+    return "Dung lượng mẫu: " + humanize.naturalsize(3500000)
 
 @app.route("/")
 def index():
