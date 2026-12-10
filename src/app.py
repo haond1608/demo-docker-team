@@ -1,6 +1,6 @@
 import os
 import socket
-
+import humanize
 import click
 from flask import Flask, redirect, render_template_string, request, url_for
 from flask_migrate import Migrate
@@ -69,6 +69,9 @@ PAGE = """
 def index():
     tasks = Task.query.order_by(Task.id).all()
     return render_template_string(PAGE, tasks=tasks, host=socket.gethostname())
+@app.route("/info")
+def info():
+    return "Dung luong mau: " + humanize.naturalsize(3500000)
 
 
 @app.route("/add", methods=["POST"])
