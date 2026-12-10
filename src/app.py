@@ -47,6 +47,9 @@ PAGE = """
   <h1>Việc cần làm của nhóm</h1>
   <p class="ok">Kết nối Database: OK</p>
   <small>Container đang chạy app: {{ host }}</small>
+<p>Tong so viec: <b>{{ tasks|length }}</b></p>
+
+
   <ul>
   {% for t in tasks %}
     <li><b>{{ t.title }}</b> — {{ t.owner }}</li>
